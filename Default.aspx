@@ -31,6 +31,8 @@
                 </div>
             </div>
             <!-- Hero image collage -->
+            <!-- Hero image collage -->
+            <!-- Hero image collage -->
             <div class="hero-image-grid" aria-hidden="true">
                 <div class="hero-img"><img src="<%= ResolveUrl("~/Assets/Images/image16.png") %>" alt="Maldives" loading="lazy" /></div>
                 <div class="hero-img"><img src="<%= ResolveUrl("~/Assets/Images/image18.png") %>" alt="Paris" loading="lazy" /></div>
