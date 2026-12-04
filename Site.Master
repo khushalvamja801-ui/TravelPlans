@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TravelPlans.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TravelPlans.SiteMaster" %>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
@@ -39,8 +39,17 @@
 
                 <!-- Desktop Actions -->
                 <div class="nav-actions">
-                    <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="btn btn-secondary btn-sm">Sign In</a>
-                    <a href="<%= ResolveUrl("~/Pages/Authentication/Register.aspx") %>" class="btn btn-primary btn-sm">Get Started</a>
+                    <% if (IsLoggedIn) { %>
+                        <% if (IsAdmin) { %>
+                            <a href="<%= ResolveUrl("~/Pages/Admin/Dashboard.aspx") %>" class="btn btn-secondary btn-sm">🛡 Admin (<%= CurrentUserName %>)</a>
+                        <% } else { %>
+                            <a href="<%= ResolveUrl("~/Pages/User/Dashboard.aspx") %>" class="btn btn-secondary btn-sm">👤 <%= CurrentUserName %></a>
+                        <% } %>
+                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx?logout=1") %>" class="btn btn-primary btn-sm">Sign Out</a>
+                    <% } else { %>
+                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="btn btn-secondary btn-sm">Sign In</a>
+                        <a href="<%= ResolveUrl("~/Pages/Authentication/Register.aspx") %>" class="btn btn-primary btn-sm">Get Started</a>
+                    <% } %>
                 </div>
 
                 <!-- Hamburger (mobile) -->
@@ -60,8 +69,17 @@
                 <a href="<%= ResolveUrl("~/Pages/Destinations/Destinations.aspx") %>" class="nav-mobile-link">🌍 Destinations</a>
                 <a href="<%= ResolveUrl("~/Pages/User/Dashboard.aspx") %>" class="nav-mobile-link">📊 Dashboard</a>
                 <hr style="border:none;border-top:1px solid var(--color-border);margin:0.75rem 0;" />
-                <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="nav-mobile-link">🔑 Sign In</a>
-                <a href="<%= ResolveUrl("~/Pages/Authentication/Register.aspx") %>" class="nav-mobile-link">✨ Register Free</a>
+                <% if (IsLoggedIn) { %>
+                    <% if (IsAdmin) { %>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/Dashboard.aspx") %>" class="nav-mobile-link">🛡 Admin Panel (<%= CurrentUserName %>)</a>
+                    <% } else { %>
+                        <a href="<%= ResolveUrl("~/Pages/User/MyBookings.aspx") %>" class="nav-mobile-link">📋 My Bookings (<%= CurrentUserName %>)</a>
+                    <% } %>
+                    <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx?logout=1") %>" class="nav-mobile-link">🚪 Sign Out</a>
+                <% } else { %>
+                    <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="nav-mobile-link">🔑 Sign In</a>
+                    <a href="<%= ResolveUrl("~/Pages/Authentication/Register.aspx") %>" class="nav-mobile-link">✨ Register Free</a>
+                <% } %>
             </div>
         </div>
 

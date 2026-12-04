@@ -32,8 +32,6 @@ namespace TravelPlans.Pages.Booking
         protected global::System.Web.UI.WebControls.TextBox txtCardName;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCardName;
         protected global::System.Web.UI.WebControls.TextBox txtCardNumber;
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCardNumber;
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCardNumber;
         protected global::System.Web.UI.WebControls.TextBox txtExpiry;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvExpiry;
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revExpiry;

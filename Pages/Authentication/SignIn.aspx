@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SignIn.aspx.cs" Inherits="TravelPlans.Pages.Authentication.SignIn" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SignIn.aspx.cs" Inherits="TravelPlans.Pages.Authentication.SignIn" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,6 +82,13 @@
                         <div>🔐 <strong>Admin:</strong> <code>khushal801@gmail.com</code> &bull; Password: <code>khushal@801</code></div>
                     </div>
                 </div>
+
+                <!-- Error message placeholder -->
+                <asp:PlaceHolder ID="phLoginError" runat="server" Visible="false">
+                    <div class="alert alert-error mb-4" style="background:#fde8e8;border:1px solid #f8b4b4;color:#9b1c1c;padding:0.75rem 1rem;border-radius:var(--radius-lg);margin-bottom:1rem;font-size:0.85rem;">
+                        <asp:Literal ID="litLoginError" runat="server" />
+                    </div>
+                </asp:PlaceHolder>
 
                 <!-- Validation Summary -->
                 <asp:ValidationSummary ID="vsSignIn" runat="server" ValidationGroup="SignIn"

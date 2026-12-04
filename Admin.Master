@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="TravelPlans.AdminMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="TravelPlans.AdminMaster" %>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
@@ -56,7 +56,7 @@
                 <a href="<%= ResolveUrl("~/") %>" class="admin-nav-item">
                     <span class="nav-icon">🏠</span> Public Site
                 </a>
-                <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="admin-nav-item">
+                <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx?logout=1") %>" class="admin-nav-item">
                     <span class="nav-icon">🚪</span> Sign Out
                 </a>
             </nav>
@@ -75,7 +75,7 @@
                 <div class="admin-topbar-actions">
                     <div class="admin-user-chip">
                         <div class="avatar" aria-hidden="true">A</div>
-                        <span>Admin</span>
+                        <span><asp:Literal ID="litAdminName" runat="server">Admin</asp:Literal></span>
                     </div>
                 </div>
             </header>
@@ -87,7 +87,7 @@
 
             <!-- Footer -->
             <div style="padding:1rem 1.5rem;border-top:1px solid var(--color-border);font-size:0.75rem;color:var(--color-text-muted);">
-                &copy; 2025 TravelPlans Admin &mdash; Demo application only. No real data is stored.
+                &copy; 2025 TravelPlans Admin &mdash; Powered by ASP.NET Web Forms + SQL Server.
             </div>
         </div>
 

@@ -10,7 +10,15 @@
             <div class="admin-page-title">Users</div>
             <div class="admin-page-sub">Manage all registered users on the platform.</div>
         </div>
+        <button type="button" class="btn btn-primary" data-open-modal="addUserModal">+ Add User</button>
     </div>
+
+    <!-- Feedback Message -->
+    <asp:PlaceHolder ID="phMessage" runat="server" Visible="false">
+        <div id="pnlAlert" runat="server" class="alert alert-success" style="margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;">
+            <asp:Literal ID="litMessage" runat="server" />
+        </div>
+    </asp:PlaceHolder>
 
     <!-- User Stats -->
     <div class="user-stats-grid" style="margin-bottom:1.5rem;">
@@ -18,28 +26,28 @@
             <div class="stat-icon stat-icon-blue">👥</div>
             <div class="stat-info">
                 <div class="stat-label">Total Users</div>
-                <div class="stat-value">10</div>
+                <div class="stat-value"><asp:Literal ID="litTotalUsers" runat="server">0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon stat-icon-green">✅</div>
             <div class="stat-info">
                 <div class="stat-label">Active</div>
-                <div class="stat-value">9</div>
+                <div class="stat-value"><asp:Literal ID="litActiveUsers" runat="server">0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon stat-icon-amber">💰</div>
             <div class="stat-info">
                 <div class="stat-label">Total Spent</div>
-                <div class="stat-value">₹33.5L</div>
+                <div class="stat-value"><asp:Literal ID="litTotalSpent" runat="server">₹0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon stat-icon-purple">📊</div>
             <div class="stat-info">
                 <div class="stat-label">Avg Bookings</div>
-                <div class="stat-value">3.6</div>
+                <div class="stat-value"><asp:Literal ID="litAvgBookings" runat="server">0.0</asp:Literal></div>
             </div>
         </div>
     </div>
@@ -54,7 +62,7 @@
 
     <div class="admin-card">
         <div class="admin-card-header">
-            <div class="admin-card-title">👤 All Users (10)</div>
+            <div class="admin-card-title">👤 All Users (<asp:Literal ID="litUserCount" runat="server">0</asp:Literal>)</div>
         </div>
         <div class="table-wrapper" style="border:none;box-shadow:none;border-radius:0;">
             <table class="data-table mobile-card-table" role="grid" aria-label="Users Table">
@@ -66,91 +74,171 @@
                         <th scope="col">SPENT</th>
                         <th scope="col">JOINED</th>
                         <th scope="col">STATUS</th>
+                        <th scope="col">ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">James Wilson</div><div style="font-size:0.72rem;color:var(--color-text-muted);">james.wilson@gmail.com</div></td>
-                        <td data-label="Country">🇬🇧 United Kingdom</td>
-                        <td data-label="Bookings" style="font-weight:600;">4</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹3,80,000</td>
-                        <td data-label="Joined">2024-03-15</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Sarah Mitchell</div><div style="font-size:0.72rem;color:var(--color-text-muted);">sarah.mitchell@outlook.com</div></td>
-                        <td data-label="Country">🇺🇸 United States</td>
-                        <td data-label="Bookings" style="font-weight:600;">7</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹6,20,000</td>
-                        <td data-label="Joined">2024-01-08</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Emma Clarke</div><div style="font-size:0.72rem;color:var(--color-text-muted);">emma.clarke@gmail.com</div></td>
-                        <td data-label="Country">🇦🇺 Australia</td>
-                        <td data-label="Bookings" style="font-weight:600;">3</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹2,95,000</td>
-                        <td data-label="Joined">2023-11-22</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Michael Brown</div><div style="font-size:0.72rem;color:var(--color-text-muted);">michael.brown@yahoo.com</div></td>
-                        <td data-label="Country">🇩🇪 Germany</td>
-                        <td data-label="Bookings" style="font-weight:600;">2</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹2,30,000</td>
-                        <td data-label="Joined">2024-05-10</td>
-                        <td data-label="Status"><span class="status-badge status-inactive">● Inactive</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Jessica Taylor</div><div style="font-size:0.72rem;color:var(--color-text-muted);">jessica.taylor@gmail.com</div></td>
-                        <td data-label="Country">🇨🇦 Canada</td>
-                        <td data-label="Bookings" style="font-weight:600;">5</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹4,45,000</td>
-                        <td data-label="Joined">2024-02-28</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">David Chen</div><div style="font-size:0.72rem;color:var(--color-text-muted);">david.chen@gmail.com</div></td>
-                        <td data-label="Country">🇸🇬 Singapore</td>
-                        <td data-label="Bookings" style="font-weight:600;">8</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹7,20,000</td>
-                        <td data-label="Joined">2023-09-14</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Sophie Anderson</div><div style="font-size:0.72rem;color:var(--color-text-muted);">sophie.anderson@outlook.com</div></td>
-                        <td data-label="Country">🇸🇪 Sweden</td>
-                        <td data-label="Bookings" style="font-weight:600;">1</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹85,000</td>
-                        <td data-label="Joined">2024-06-01</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Robert Martinez</div><div style="font-size:0.72rem;color:var(--color-text-muted);">robert.martinez@gmail.com</div></td>
-                        <td data-label="Country">🇪🇸 Spain</td>
-                        <td data-label="Bookings" style="font-weight:600;">3</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹2,75,000</td>
-                        <td data-label="Joined">2024-04-17</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Olivia Thompson</div><div style="font-size:0.72rem;color:var(--color-text-muted);">olivia.thompson@email.com</div></td>
-                        <td data-label="Country">🇺🇸 United States</td>
-                        <td data-label="Bookings" style="font-weight:600;">2</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹1,95,000</td>
-                        <td data-label="Joined">2024-07-20</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="User"><div style="font-weight:700;">Lucas Dubois</div><div style="font-size:0.72rem;color:var(--color-text-muted);">lucas.dubois@email.fr</div></td>
-                        <td data-label="Country">🇫🇷 France</td>
-                        <td data-label="Bookings" style="font-weight:600;">1</td>
-                        <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹1,10,000</td>
-                        <td data-label="Joined">2024-08-01</td>
-                        <td data-label="Status"><span class="status-badge status-active">● Active</span></td>
-                    </tr>
+                    <asp:Repeater ID="rptUsers" runat="server" OnItemCommand="rptUsers_ItemCommand">
+                        <ItemTemplate>
+                            <tr class="admin-table-row">
+                                <td data-label="User">
+                                    <div style="font-weight:700;"><%# Eval("FirstName") %> <%# Eval("LastName") %></div>
+                                    <div style="font-size:0.72rem;color:var(--color-text-muted);"><%# Eval("Email") %></div>
+                                </td>
+                                <td data-label="Country"><%# Eval("Country") != DBNull.Value ? Eval("Country") : "—" %></td>
+                                <td data-label="Bookings" style="font-weight:600;"><%# Eval("BookingCount") %></td>
+                                <td data-label="Spent" style="font-weight:700;color:var(--color-primary);">₹<%# Convert.ToDecimal(Eval("TotalSpent")).ToString("N0") %></td>
+                                <td data-label="Joined"><%# Convert.ToDateTime(Eval("JoinedAt")).ToString("yyyy-MM-dd") %></td>
+                                <td data-label="Status">
+                                    <span class='status-badge <%# Convert.ToBoolean(Eval("IsActive")) ? "status-active" : "status-inactive" %>'>
+                                        <%# Convert.ToBoolean(Eval("IsActive")) ? "● Active" : "● Inactive" %>
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="tbl-actions">
+                                        <asp:LinkButton ID="btnEditUser" runat="server" CommandName="EditUser" CommandArgument='<%# Eval("UserId") %>'
+                                            CssClass="btn-icon btn-icon-edit" ToolTip="Edit User" CausesValidation="false">✏️</asp:LinkButton>
+                                        <asp:LinkButton ID="btnDeleteUser" runat="server" CommandName="DeleteUser" CommandArgument='<%# Eval("UserId") %>'
+                                            CssClass="btn-icon btn-icon-delete" ToolTip="Delete User" CausesValidation="false"
+                                            OnClientClick="return confirm('Are you sure you want to delete this user?');">🗑</asp:LinkButton>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addUserTitle">
+        <div class="modal pkg-modal" style="max-width:540px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="addUserTitle">➕ Add New User</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+            </div>
+            <asp:ValidationSummary ID="vsAddUser" runat="server" ValidationGroup="AddUser"
+                CssClass="alert alert-error" ForeColor="#e02424" HeaderText="Please fix the following:" />
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">FIRST NAME</label>
+                    <asp:TextBox ID="txtAddFirst" runat="server" CssClass="form-control" placeholder="John" />
+                    <asp:RequiredFieldValidator ID="rfvAddFirst" runat="server" ControlToValidate="txtAddFirst"
+                        ValidationGroup="AddUser" ErrorMessage="First name is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">LAST NAME</label>
+                    <asp:TextBox ID="txtAddLast" runat="server" CssClass="form-control" placeholder="Doe" />
+                    <asp:RequiredFieldValidator ID="rfvAddLast" runat="server" ControlToValidate="txtAddLast"
+                        ValidationGroup="AddUser" ErrorMessage="Last name is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">EMAIL ADDRESS</label>
+                    <asp:TextBox ID="txtAddEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="john@example.com" />
+                    <asp:RequiredFieldValidator ID="rfvAddEmail" runat="server" ControlToValidate="txtAddEmail"
+                        ValidationGroup="AddUser" ErrorMessage="Email is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <asp:TextBox ID="txtAddPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="••••••••" />
+                    <asp:RequiredFieldValidator ID="rfvAddPassword" runat="server" ControlToValidate="txtAddPassword"
+                        ValidationGroup="AddUser" ErrorMessage="Password is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">COUNTRY</label>
+                    <asp:TextBox ID="txtAddCountry" runat="server" CssClass="form-control" placeholder="e.g. India" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PHONE NUMBER</label>
+                    <asp:TextBox ID="txtAddPhone" runat="server" CssClass="form-control" placeholder="+91 98765 43210" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">ROLE</label>
+                    <asp:DropDownList ID="ddlAddRole" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Standard User" Value="1" />
+                        <asp:ListItem Text="Administrator" Value="2" />
+                    </asp:DropDownList>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">STATUS</label>
+                    <asp:DropDownList ID="ddlAddStatus" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Active" Value="1" />
+                        <asp:ListItem Text="Inactive" Value="0" />
+                    </asp:DropDownList>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+                <asp:Button ID="btnSaveUser" runat="server" Text="Save User" CssClass="btn btn-primary"
+                    OnClick="btnSaveUser_Click" ValidationGroup="AddUser" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="editUserTitle">
+        <div class="modal pkg-modal" style="max-width:540px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="editUserTitle">✏️ Edit User</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+            </div>
+            <asp:HiddenField ID="hfEditUserId" runat="server" />
+            <asp:ValidationSummary ID="vsEditUser" runat="server" ValidationGroup="EditUser"
+                CssClass="alert alert-error" ForeColor="#e02424" HeaderText="Please fix the following:" />
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">FIRST NAME</label>
+                    <asp:TextBox ID="txtEditFirst" runat="server" CssClass="form-control" />
+                    <asp:RequiredFieldValidator ID="rfvEditFirst" runat="server" ControlToValidate="txtEditFirst"
+                        ValidationGroup="EditUser" ErrorMessage="First name is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">LAST NAME</label>
+                    <asp:TextBox ID="txtEditLast" runat="server" CssClass="form-control" />
+                    <asp:RequiredFieldValidator ID="rfvEditLast" runat="server" ControlToValidate="txtEditLast"
+                        ValidationGroup="EditUser" ErrorMessage="Last name is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">EMAIL ADDRESS</label>
+                    <asp:TextBox ID="txtEditEmail" runat="server" CssClass="form-control" TextMode="Email" />
+                    <asp:RequiredFieldValidator ID="rfvEditEmail" runat="server" ControlToValidate="txtEditEmail"
+                        ValidationGroup="EditUser" ErrorMessage="Email is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">COUNTRY</label>
+                    <asp:TextBox ID="txtEditCountry" runat="server" CssClass="form-control" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">ROLE</label>
+                    <asp:DropDownList ID="ddlEditRole" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Standard User" Value="1" />
+                        <asp:ListItem Text="Administrator" Value="2" />
+                    </asp:DropDownList>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">STATUS</label>
+                    <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Active" Value="1" />
+                        <asp:ListItem Text="Inactive" Value="0" />
+                    </asp:DropDownList>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+                <asp:Button ID="btnUpdateUser" runat="server" Text="Update User" CssClass="btn btn-primary"
+                    OnClick="btnUpdateUser_Click" ValidationGroup="EditUser" />
+            </div>
         </div>
     </div>
 

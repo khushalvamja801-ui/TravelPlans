@@ -13,6 +13,13 @@
         <button type="button" class="btn btn-primary" data-open-modal="addPackageModal">+ Add Package</button>
     </div>
 
+    <!-- Feedback Message -->
+    <asp:PlaceHolder ID="phMessage" runat="server" Visible="false">
+        <div id="pnlAlert" runat="server" class="alert alert-success" style="margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;">
+            <asp:Literal ID="litMessage" runat="server" />
+        </div>
+    </asp:PlaceHolder>
+
     <!-- Search -->
     <div style="margin-bottom:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
         <div class="search-input-wrap" style="flex:1;min-width:220px;">
@@ -23,7 +30,7 @@
 
     <div class="admin-card">
         <div class="admin-card-header">
-            <div class="admin-card-title">🗺 All Packages (7)</div>
+            <div class="admin-card-title">🗺 All Packages (<asp:Literal ID="litPackageCount" runat="server">0</asp:Literal>)</div>
         </div>
         <div class="table-wrapper" style="border:none;box-shadow:none;border-radius:0;">
             <table class="data-table mobile-card-table" role="grid" aria-label="Tour Packages">
@@ -37,111 +44,32 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Maldives Luxury Escape</div>
-                            <div class="pkg-table-sub">6 D / 5 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Maldives</td>
-                        <td data-label="Category"><span class="tour-badge badge-bestseller" style="position:static;font-size:0.7rem;">Beach</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹85,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Maldives Luxury Escape" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Paris: Romance &amp; Art</div>
-                            <div class="pkg-table-sub">8 D / 7 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Paris</td>
-                        <td data-label="Category"><span class="tour-badge badge-featured" style="position:static;font-size:0.7rem;">City</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹1,20,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Paris: Romance &amp; Art" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Bali: Spirit &amp; Adventure</div>
-                            <div class="pkg-table-sub">7 D / 6 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Bali</td>
-                        <td data-label="Category"><span class="tour-badge badge-trending" style="position:static;font-size:0.7rem;">Adventure</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹45,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Bali: Spirit &amp; Adventure" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Santorini: Caldera Dreams</div>
-                            <div class="pkg-table-sub">6 D / 5 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Santorini</td>
-                        <td data-label="Category"><span class="tour-badge badge-luxury" style="position:static;font-size:0.7rem;">Honeymoon</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹1,40,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Santorini: Caldera Dreams" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Japan: Tokyo to Kyoto</div>
-                            <div class="pkg-table-sub">9 D / 8 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Tokyo &amp; Kyoto</td>
-                        <td data-label="Category"><span class="tour-badge badge-featured" style="position:static;font-size:0.7rem;">Culture</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹95,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Japan: Tokyo to Kyoto" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Dubai: Gold &amp; Dunes</div>
-                            <div class="pkg-table-sub">5 D / 4 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Dubai</td>
-                        <td data-label="Category"><span class="tour-badge badge-hot" style="position:static;font-size:0.7rem;">Luxury</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹68,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Dubai: Gold &amp; Dunes" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="Package">
-                            <div class="pkg-table-name">Swiss Alps Grand Tour</div>
-                            <div class="pkg-table-sub">8 D / 7 N</div>
-                        </td>
-                        <td data-label="Destination">📍 Switzerland</td>
-                        <td data-label="Category"><span class="tour-badge badge-luxury" style="position:static;font-size:0.7rem;">Adventure</span></td>
-                        <td data-label="Price"><span class="pkg-table-price">₹1,65,000</span></td>
-                        <td data-label="Actions">
-                            <div class="tbl-actions">
-                                <button type="button" class="btn-icon btn-icon-edit" data-open-modal="editPackageModal" title="Edit">✏️</button>
-                                <button type="button" class="btn-icon btn-icon-delete btn-admin-delete" data-name="Swiss Alps Grand Tour" title="Delete">🗑</button>
-                            </div>
-                        </td>
-                    </tr>
+                    <asp:Repeater ID="rptPackages" runat="server" OnItemCommand="rptPackages_ItemCommand">
+                        <ItemTemplate>
+                            <tr class="admin-table-row">
+                                <td data-label="Package">
+                                    <div class="pkg-table-name"><%# Eval("Title") %></div>
+                                    <div class="pkg-table-sub"><%# Eval("DurationDays") %> D / <%# Eval("DurationNights") %> N</div>
+                                </td>
+                                <td data-label="Destination">📍 <%# Eval("DestinationName") %></td>
+                                <td data-label="Category">
+                                    <span class='tour-badge <%# GetCategoryBadgeClass(Eval("CategoryName").ToString(), Eval("BadgeLabel") != null ? Eval("BadgeLabel").ToString() : "") %>' style="position:static;font-size:0.7rem;">
+                                        <%# Eval("CategoryName") %>
+                                    </span>
+                                </td>
+                                <td data-label="Price"><span class="pkg-table-price">₹<%# Convert.ToDecimal(Eval("BasePrice")).ToString("N0") %></span></td>
+                                <td data-label="Actions">
+                                    <div class="tbl-actions">
+                                        <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditPackage" CommandArgument='<%# Eval("PackageId") %>'
+                                            CssClass="btn-icon btn-icon-edit" ToolTip="Edit" CausesValidation="false">✏️</asp:LinkButton>
+                                        <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeletePackage" CommandArgument='<%# Eval("PackageId") %>'
+                                            CssClass="btn-icon btn-icon-delete" ToolTip="Delete" CausesValidation="false"
+                                            OnClientClick="return confirm('Are you sure you want to delete this package?');">🗑</asp:LinkButton>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </tbody>
             </table>
         </div>
@@ -154,45 +82,82 @@
                 <h2 class="modal-title" id="addPkgTitle">➕ Add New Package</h2>
                 <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
             </div>
-            <div class="alert alert-info" style="margin-bottom:1rem;">
-                <span>ℹ</span><span>Demo mode – form submission does not save data.</span>
-            </div>
+            <asp:ValidationSummary ID="vsAdd" runat="server" ValidationGroup="AddPackage"
+                CssClass="alert alert-error" ForeColor="#e02424" HeaderText="Please fix the following:" />
             <div class="form-row-2">
                 <div class="form-group">
                     <label class="form-label">PACKAGE NAME</label>
-                    <input type="text" class="form-control" placeholder="e.g. Thailand Beach Bliss" />
+                    <asp:TextBox ID="txtAddTitle" runat="server" CssClass="form-control" placeholder="e.g. Thailand Beach Bliss" />
+                    <asp:RequiredFieldValidator ID="rfvAddTitle" runat="server" ControlToValidate="txtAddTitle"
+                        ValidationGroup="AddPackage" ErrorMessage="Package name is required" Display="Dynamic" ForeColor="#e02424" />
                 </div>
                 <div class="form-group">
                     <label class="form-label">DESTINATION</label>
-                    <input type="text" class="form-control" placeholder="e.g. Phuket, Thailand" />
+                    <asp:DropDownList ID="ddlAddDestination" runat="server" CssClass="form-control" />
                 </div>
             </div>
             <div class="form-row-2">
                 <div class="form-group">
                     <label class="form-label">CATEGORY</label>
-                    <select class="form-control">
-                        <option>Beach</option><option>City</option><option>Adventure</option>
-                        <option>Culture</option><option>Honeymoon</option><option>Luxury</option>
-                    </select>
+                    <asp:DropDownList ID="ddlAddCategory" runat="server" CssClass="form-control" />
                 </div>
                 <div class="form-group">
-                    <label class="form-label">DURATION</label>
-                    <input type="text" class="form-control" placeholder="e.g. 7 D / 6 N" />
+                    <label class="form-label">DURATION (DAYS / NIGHTS)</label>
+                    <div style="display:flex;gap:0.5rem;">
+                        <asp:TextBox ID="txtAddDays" runat="server" CssClass="form-control" TextMode="Number" placeholder="Days" />
+                        <asp:TextBox ID="txtAddNights" runat="server" CssClass="form-control" TextMode="Number" placeholder="Nights" />
+                    </div>
+                    <asp:RequiredFieldValidator ID="rfvAddDays" runat="server" ControlToValidate="txtAddDays"
+                        ValidationGroup="AddPackage" ErrorMessage="Days is required" Display="Dynamic" ForeColor="#e02424" />
+                    <asp:RequiredFieldValidator ID="rfvAddNights" runat="server" ControlToValidate="txtAddNights"
+                        ValidationGroup="AddPackage" ErrorMessage="Nights is required" Display="Dynamic" ForeColor="#e02424" />
                 </div>
             </div>
             <div class="form-row-2">
                 <div class="form-group">
                     <label class="form-label">PRICE (₹)</label>
-                    <input type="number" class="form-control" placeholder="85000" />
+                    <asp:TextBox ID="txtAddPrice" runat="server" CssClass="form-control" TextMode="Number" placeholder="85000" />
+                    <asp:RequiredFieldValidator ID="rfvAddPrice" runat="server" ControlToValidate="txtAddPrice"
+                        ValidationGroup="AddPackage" ErrorMessage="Price is required" Display="Dynamic" ForeColor="#e02424" />
+                    <asp:RangeValidator ID="rvAddPrice" runat="server" ControlToValidate="txtAddPrice"
+                        Type="Double" MinimumValue="1" MaximumValue="10000000" ValidationGroup="AddPackage"
+                        ErrorMessage="Price must be greater than 0" Display="Dynamic" ForeColor="#e02424" />
                 </div>
                 <div class="form-group">
                     <label class="form-label">DISCOUNT %</label>
-                    <input type="number" class="form-control" placeholder="24" />
+                    <asp:TextBox ID="txtAddDiscount" runat="server" CssClass="form-control" TextMode="Number" placeholder="24" Text="0" />
+                    <asp:RangeValidator ID="rvAddDiscount" runat="server" ControlToValidate="txtAddDiscount"
+                        Type="Double" MinimumValue="0" MaximumValue="100" ValidationGroup="AddPackage"
+                        ErrorMessage="Discount must be 0-100" Display="Dynamic" ForeColor="#e02424" />
                 </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">BADGE LABEL</label>
+                    <asp:TextBox ID="txtAddBadge" runat="server" CssClass="form-control" placeholder="e.g. BESTSELLER, LUXURY" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">HERO IMAGE</label>
+                    <asp:DropDownList ID="ddlAddHeroImage" runat="server" CssClass="form-control">
+                        <asp:ListItem Text="Maldives (~/Assets/Images/image16.png)" Value="~/Assets/Images/image16.png" />
+                        <asp:ListItem Text="Paris (~/Assets/Images/image18.png)" Value="~/Assets/Images/image18.png" />
+                        <asp:ListItem Text="Bali (~/Assets/Images/image19.png)" Value="~/Assets/Images/image19.png" />
+                        <asp:ListItem Text="Santorini (~/Assets/Images/image21.png)" Value="~/Assets/Images/image21.png" />
+                        <asp:ListItem Text="Japan (~/Assets/Images/image8.png)" Value="~/Assets/Images/image8.png" />
+                        <asp:ListItem Text="Dubai (~/Assets/Images/image24.png)" Value="~/Assets/Images/image24.png" />
+                        <asp:ListItem Text="Swiss (~/Assets/Images/image30.png)" Value="~/Assets/Images/image30.png" />
+                        <asp:ListItem Text="Thailand (~/Assets/Images/image40.png)" Value="~/Assets/Images/image40.png" />
+                    </asp:DropDownList>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">SHORT DESCRIPTION</label>
+                <asp:TextBox ID="txtAddShortDesc" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="2" placeholder="Brief tour description..." />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
-                <button type="button" class="btn btn-primary" data-close-modal onclick="alert('Demo: Package would be saved in a live system.')">Save Package</button>
+                <asp:Button ID="btnSavePackage" runat="server" Text="Save Package" CssClass="btn btn-primary"
+                    OnClick="btnSavePackage_Click" ValidationGroup="AddPackage" />
             </div>
         </div>
     </div>
@@ -204,26 +169,59 @@
                 <h2 class="modal-title" id="editPkgTitle">✏️ Edit Package</h2>
                 <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
             </div>
-            <div class="alert alert-info" style="margin-bottom:1rem;">
-                <span>ℹ</span><span>Demo mode – changes are not persisted.</span>
-            </div>
+            <asp:HiddenField ID="hfEditPackageId" runat="server" />
+            <asp:ValidationSummary ID="vsEdit" runat="server" ValidationGroup="EditPackage"
+                CssClass="alert alert-error" ForeColor="#e02424" HeaderText="Please fix the following:" />
             <div class="form-group">
                 <label class="form-label">PACKAGE NAME</label>
-                <input type="text" class="form-control" value="Maldives Luxury Escape" />
+                <asp:TextBox ID="txtEditTitle" runat="server" CssClass="form-control" />
+                <asp:RequiredFieldValidator ID="rfvEditTitle" runat="server" ControlToValidate="txtEditTitle"
+                    ValidationGroup="EditPackage" ErrorMessage="Package name is required" Display="Dynamic" ForeColor="#e02424" />
             </div>
             <div class="form-row-2">
                 <div class="form-group">
-                    <label class="form-label">PRICE (₹)</label>
-                    <input type="number" class="form-control" value="85000" />
+                    <label class="form-label">DESTINATION</label>
+                    <asp:DropDownList ID="ddlEditDestination" runat="server" CssClass="form-control" />
                 </div>
                 <div class="form-group">
+                    <label class="form-label">CATEGORY</label>
+                    <asp:DropDownList ID="ddlEditCategory" runat="server" CssClass="form-control" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">DURATION (DAYS / NIGHTS)</label>
+                    <div style="display:flex;gap:0.5rem;">
+                        <asp:TextBox ID="txtEditDays" runat="server" CssClass="form-control" TextMode="Number" />
+                        <asp:TextBox ID="txtEditNights" runat="server" CssClass="form-control" TextMode="Number" />
+                    </div>
+                    <asp:RequiredFieldValidator ID="rfvEditDays" runat="server" ControlToValidate="txtEditDays"
+                        ValidationGroup="EditPackage" ErrorMessage="Days is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PRICE (₹)</label>
+                    <asp:TextBox ID="txtEditPrice" runat="server" CssClass="form-control" TextMode="Number" />
+                    <asp:RequiredFieldValidator ID="rfvEditPrice" runat="server" ControlToValidate="txtEditPrice"
+                        ValidationGroup="EditPackage" ErrorMessage="Price is required" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
                     <label class="form-label">DISCOUNT %</label>
-                    <input type="number" class="form-control" value="24" />
+                    <asp:TextBox ID="txtEditDiscount" runat="server" CssClass="form-control" TextMode="Number" />
+                    <asp:RangeValidator ID="rvEditDiscount" runat="server" ControlToValidate="txtEditDiscount"
+                        Type="Double" MinimumValue="0" MaximumValue="100" ValidationGroup="EditPackage"
+                        ErrorMessage="Discount must be 0-100" Display="Dynamic" ForeColor="#e02424" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">BADGE LABEL</label>
+                    <asp:TextBox ID="txtEditBadge" runat="server" CssClass="form-control" />
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
-                <button type="button" class="btn btn-primary" data-close-modal onclick="alert('Demo: Changes would be saved in a live system.')">Update Package</button>
+                <asp:Button ID="btnUpdatePackage" runat="server" Text="Update Package" CssClass="btn btn-primary"
+                    OnClick="btnUpdatePackage_Click" ValidationGroup="EditPackage" />
             </div>
         </div>
     </div>

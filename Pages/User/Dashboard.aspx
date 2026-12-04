@@ -20,8 +20,8 @@
                 <aside class="dash-sidebar" aria-label="User Navigation">
                     <div class="dash-user">
                         <div class="dash-avatar" aria-hidden="true">👤</div>
-                        <div class="dash-username">Khushal Vamja</div>
-                        <div class="dash-email">khushalpatel801@gmail.com</div>
+                        <div class="dash-username"><asp:Literal ID="litSidebarName" runat="server">Khushal Vamja</asp:Literal></div>
+                        <div class="dash-email"><asp:Literal ID="litSidebarEmail" runat="server">vamja801@gmail.com</asp:Literal></div>
                     </div>
                     <nav class="dash-nav">
                         <a href="<%= ResolveUrl("~/Pages/User/Dashboard.aspx") %>" class="dash-nav-item active" aria-current="page">
@@ -34,13 +34,7 @@
                             <span class="icon">❤️</span> Saved Tours
                         </a>
                         <hr class="divider" style="margin:0.5rem 0.5rem;" />
-                        <a href="#" class="dash-nav-item">
-                            <span class="icon">👤</span> My Profile
-                        </a>
-                        <a href="#" class="dash-nav-item">
-                            <span class="icon">⚙️</span> Settings
-                        </a>
-                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="dash-nav-item">
+                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx?logout=1") %>" class="dash-nav-item">
                             <span class="icon">🚪</span> Sign Out
                         </a>
                     </nav>
@@ -51,7 +45,7 @@
                     <!-- Welcome Banner -->
                     <div class="welcome-banner">
                         <div style="position:relative;z-index:1;">
-                            <div class="welcome-banner-title">Welcome back, Khushal! 👋</div>
+                            <div class="welcome-banner-title">Welcome back, <asp:Literal ID="litWelcomeName" runat="server">Khushal</asp:Literal>! 👋</div>
                             <div class="welcome-banner-sub">Here is an overview of your travel activity</div>
                         </div>
                     </div>
@@ -62,28 +56,28 @@
                             <div class="stat-icon stat-icon-blue" aria-hidden="true">✈</div>
                             <div class="stat-info">
                                 <div class="stat-label">Total Trips</div>
-                                <div class="stat-value">8</div>
+                                <div class="stat-value"><asp:Literal ID="litUserTrips" runat="server">0</asp:Literal></div>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon stat-icon-green" aria-hidden="true">💰</div>
                             <div class="stat-info">
                                 <div class="stat-label">Total Spent</div>
-                                <div class="stat-value">₹3.4L</div>
+                                <div class="stat-value"><asp:Literal ID="litUserSpent" runat="server">₹0</asp:Literal></div>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon stat-icon-amber" aria-hidden="true">❤️</div>
                             <div class="stat-info">
                                 <div class="stat-label">Saved Tours</div>
-                                <div class="stat-value">3</div>
+                                <div class="stat-value"><asp:Literal ID="litUserSaved" runat="server">0</asp:Literal></div>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon stat-icon-purple" aria-hidden="true">📅</div>
                             <div class="stat-info">
                                 <div class="stat-label">Upcoming</div>
-                                <div class="stat-value">2</div>
+                                <div class="stat-value"><asp:Literal ID="litUserUpcoming" runat="server">0</asp:Literal></div>
                             </div>
                         </div>
                     </div>
@@ -95,31 +89,25 @@
                             <a href="<%= ResolveUrl("~/Pages/User/MyBookings.aspx") %>" class="btn btn-secondary btn-sm">View All</a>
                         </div>
 
-                        <div class="trip-card">
-                            <img src="<%= ResolveUrl("~/Assets/Images/image16.png") %>" class="trip-card-img" alt="Maldives" />
-                            <div class="trip-card-info">
-                                <div class="trip-card-title">Maldives Luxury Escape</div>
-                                <div class="trip-card-meta">
-                                    <span>📅 2025-11-05</span>
-                                    <span>👥 2 Travellers</span>
-                                    <span>💰 ₹1,78,500</span>
+                        <asp:Repeater ID="rptUpcomingTrips" runat="server">
+                            <ItemTemplate>
+                                <div class="trip-card">
+                                    <img src='<%# ResolveUrl(Eval("HeroImagePath") != null && !string.IsNullOrEmpty(Eval("HeroImagePath").ToString()) ? Eval("HeroImagePath").ToString() : "~/Assets/Images/image16.png") %>'
+                                         class="trip-card-img" alt='<%# Eval("Title") %>' />
+                                    <div class="trip-card-info">
+                                        <div class="trip-card-title"><%# Eval("Title") %></div>
+                                        <div class="trip-card-meta">
+                                            <span>📅 <%# Convert.ToDateTime(Eval("TravelDate")).ToString("yyyy-MM-dd") %></span>
+                                            <span>👥 <%# Eval("Pax") %> Travellers</span>
+                                            <span>💰 ₹<%# Convert.ToDecimal(Eval("TotalAmount")).ToString("N0") %></span>
+                                        </div>
+                                    </div>
+                                    <span class='status-badge status-<%# Eval("Status").ToString().ToLower() %>'>
+                                        <%# GetStatusBadge(Eval("Status").ToString()) %>
+                                    </span>
                                 </div>
-                            </div>
-                            <span class="status-badge status-confirmed">✓ Confirmed</span>
-                        </div>
-
-                        <div class="trip-card">
-                            <img src="<%= ResolveUrl("~/Assets/Images/image19.png") %>" class="trip-card-img" alt="Bali" />
-                            <div class="trip-card-info">
-                                <div class="trip-card-title">Bali: Spirit &amp; Adventure</div>
-                                <div class="trip-card-meta">
-                                    <span>📅 2025-10-15</span>
-                                    <span>👥 4 Travellers</span>
-                                    <span>💰 ₹1,89,000</span>
-                                </div>
-                            </div>
-                            <span class="status-badge status-confirmed">✓ Confirmed</span>
-                        </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
                     </div>
 
                     <!-- Saved Tours -->
@@ -128,28 +116,19 @@
                             <h2 style="font-family:var(--font-primary);font-size:1.1rem;font-weight:700;">❤️ Saved Tours</h2>
                             <a href="<%= ResolveUrl("~/Pages/User/SavedTours.aspx") %>" class="btn btn-secondary btn-sm">View All</a>
                         </div>
-                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
-                            <div style="border-radius:0.75rem;overflow:hidden;border:1px solid var(--color-border-light);">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image16.png") %>" alt="Maldives" style="width:100%;height:100px;object-fit:cover;" />
-                                <div style="padding:0.75rem;">
-                                    <div style="font-weight:700;font-size:0.85rem;">Maldives Luxury Escape</div>
-                                    <div style="font-size:0.75rem;color:var(--color-primary);font-weight:600;">₹85,000</div>
-                                </div>
-                            </div>
-                            <div style="border-radius:0.75rem;overflow:hidden;border:1px solid var(--color-border-light);">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image19.png") %>" alt="Bali" style="width:100%;height:100px;object-fit:cover;" />
-                                <div style="padding:0.75rem;">
-                                    <div style="font-weight:700;font-size:0.85rem;">Bali: Spirit &amp; Adventure</div>
-                                    <div style="font-size:0.75rem;color:var(--color-primary);font-weight:600;">₹45,000</div>
-                                </div>
-                            </div>
-                            <div style="border-radius:0.75rem;overflow:hidden;border:1px solid var(--color-border-light);">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image40.png") %>" alt="Thailand" style="width:100%;height:100px;object-fit:cover;" />
-                                <div style="padding:0.75rem;">
-                                    <div style="font-weight:700;font-size:0.85rem;">Thailand Beach Bliss</div>
-                                    <div style="font-size:0.75rem;color:var(--color-primary);font-weight:600;">₹52,000</div>
-                                </div>
-                            </div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:1rem;">
+                            <asp:Repeater ID="rptSavedPreview" runat="server">
+                                <ItemTemplate>
+                                    <div style="border-radius:0.75rem;overflow:hidden;border:1px solid var(--color-border-light);">
+                                        <img src='<%# ResolveUrl(Eval("HeroImagePath") != null && !string.IsNullOrEmpty(Eval("HeroImagePath").ToString()) ? Eval("HeroImagePath").ToString() : "~/Assets/Images/image16.png") %>'
+                                             alt='<%# Eval("Title") %>' style="width:100%;height:100px;object-fit:cover;" />
+                                        <div style="padding:0.75rem;">
+                                            <div style="font-weight:700;font-size:0.85rem;"><%# Eval("Title") %></div>
+                                            <div style="font-size:0.75rem;color:var(--color-primary);font-weight:600;">₹<%# Convert.ToDecimal(Eval("BasePrice")).ToString("N0") %></div>
+                                        </div>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
                         </div>
                     </div>
 

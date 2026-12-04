@@ -19,12 +19,6 @@
                 Your adventure is officially booked. Sit back and let us take care of everything.
             </p>
 
-            <!-- Demo Notice -->
-            <div class="alert alert-warning" style="margin-bottom:1.5rem;">
-                <span>ℹ</span>
-                <span><strong>Demo Mode:</strong> This is a demonstration booking only. No real payment was processed and no reservation was created.</span>
-            </div>
-
             <!-- Booking Reference -->
             <div class="booking-ref-display">
                 <div class="booking-ref-label">BOOKING REFERENCE</div>
@@ -54,15 +48,19 @@
                 <div class="booking-confirm-row">
                     <span class="booking-confirm-label">Total Paid</span>
                     <span class="booking-confirm-value" style="color:var(--color-primary);">
-                        <asp:Literal ID="litConfirmTotal" runat="server" Text="₹1,78,500" />
-                        <span style="font-size:0.7rem;color:var(--color-text-muted);font-weight:400;"> (demo)</span>
+                        <asp:Literal ID="litConfirmTotal" runat="server" Text="₹0" />
                     </span>
                 </div>
             </div>
 
             <!-- Actions -->
             <div style="display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;">
-                <a href="<%= ResolveUrl("~/Pages/User/MyBookings.aspx") %>" class="btn btn-primary btn-lg">
+                <asp:Button ID="btnDownloadBill" runat="server" Text="🧾 Download Bill"
+                    CssClass="btn btn-primary btn-lg" OnClick="btnDownloadBill_Click" />
+                <button type="button" class="btn btn-secondary btn-lg" onclick="window.print()">
+                    🖨 Print / Save PDF
+                </button>
+                <a href="<%= ResolveUrl("~/Pages/User/MyBookings.aspx") %>" class="btn btn-secondary btn-lg">
                     📋 View My Bookings
                 </a>
                 <a href="<%= ResolveUrl("~/") %>" class="btn btn-secondary btn-lg">
