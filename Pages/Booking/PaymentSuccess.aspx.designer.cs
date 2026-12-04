@@ -9,5 +9,6 @@ namespace TravelPlans.Pages.Booking
         protected global::System.Web.UI.WebControls.Literal litConfirmDest;
         protected global::System.Web.UI.WebControls.Literal litConfirmDuration;
         protected global::System.Web.UI.WebControls.Literal litConfirmTotal;
+        protected global::System.Web.UI.WebControls.Button btnDownloadBill;
     }
 }

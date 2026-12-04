@@ -11,7 +11,9 @@
             <div class="admin-page-title">Dashboard</div>
             <div class="admin-page-sub">Welcome back, Admin! Here's what's happening today.</div>
         </div>
-        <div style="font-size:0.8rem;color:var(--color-text-muted);">📅 October 21, 2025</div>
+        <div style="font-size:0.8rem;color:var(--color-text-muted);">
+            📅 <asp:Literal ID="litCurrentDate" runat="server" />
+        </div>
     </div>
 
     <!-- Stats Grid -->
@@ -20,28 +22,28 @@
             <div class="stat-icon stat-icon-green" aria-hidden="true">💰</div>
             <div class="stat-info">
                 <div class="stat-label">Total Revenue</div>
-                <div class="stat-value">₹20.7L</div>
+                <div class="stat-value"><asp:Literal ID="litRevenue" runat="server">₹0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card" role="listitem">
             <div class="stat-icon stat-icon-blue" aria-hidden="true">✅</div>
             <div class="stat-info">
                 <div class="stat-label">Confirmed</div>
-                <div class="stat-value">4</div>
+                <div class="stat-value"><asp:Literal ID="litConfirmed" runat="server">0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card" role="listitem">
             <div class="stat-icon stat-icon-purple" aria-hidden="true">🗺</div>
             <div class="stat-info">
                 <div class="stat-label">Packages</div>
-                <div class="stat-value">12</div>
+                <div class="stat-value"><asp:Literal ID="litPackages" runat="server">0</asp:Literal></div>
             </div>
         </div>
         <div class="stat-card" role="listitem">
             <div class="stat-icon stat-icon-amber" aria-hidden="true">👥</div>
             <div class="stat-info">
                 <div class="stat-label">Users</div>
-                <div class="stat-value">10</div>
+                <div class="stat-value"><asp:Literal ID="litUsers" runat="server">0</asp:Literal></div>
             </div>
         </div>
     </div>
@@ -65,46 +67,22 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="admin-table-row">
-                        <td data-label="ID"><span class="booking-id">#BK001</span></td>
-                        <td data-label="Guest">Sarah Mitchell</td>
-                        <td data-label="Tour">Maldives Luxury Escape</td>
-                        <td data-label="Date">2025-11-05</td>
-                        <td data-label="Amount" style="font-weight:700;">₹1,78,500</td>
-                        <td data-label="Status"><span class="status-badge status-confirmed">✓ Confirmed</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="ID"><span class="booking-id">#BK002</span></td>
-                        <td data-label="Guest">James Wilson</td>
-                        <td data-label="Tour">Bali: Spirit &amp; Adventure</td>
-                        <td data-label="Date">2025-10-15</td>
-                        <td data-label="Amount" style="font-weight:700;">₹1,89,000</td>
-                        <td data-label="Status"><span class="status-badge status-confirmed">✓ Confirmed</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="ID"><span class="booking-id">#BK003</span></td>
-                        <td data-label="Guest">David Chen</td>
-                        <td data-label="Tour">Paris: Romance &amp; Art</td>
-                        <td data-label="Date">2025-09-20</td>
-                        <td data-label="Amount" style="font-weight:700;">₹2,52,000</td>
-                        <td data-label="Status"><span class="status-badge status-completed">✓ Completed</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="ID"><span class="booking-id">#BK004</span></td>
-                        <td data-label="Guest">Jessica Taylor</td>
-                        <td data-label="Tour">Dubai: Gold &amp; Dunes</td>
-                        <td data-label="Date">2025-12-10</td>
-                        <td data-label="Amount" style="font-weight:700;">₹2,14,200</td>
-                        <td data-label="Status"><span class="status-badge status-pending">⏳ Pending</span></td>
-                    </tr>
-                    <tr class="admin-table-row">
-                        <td data-label="ID"><span class="booking-id">#BK005</span></td>
-                        <td data-label="Guest">Emma Clarke</td>
-                        <td data-label="Tour">Japan: Tokyo to Kyoto</td>
-                        <td data-label="Date">2025-11-20</td>
-                        <td data-label="Amount" style="font-weight:700;">₹1,99,500</td>
-                        <td data-label="Status"><span class="status-badge status-confirmed">✓ Confirmed</span></td>
-                    </tr>
+                    <asp:Repeater ID="rptRecentBookings" runat="server">
+                        <ItemTemplate>
+                            <tr class="admin-table-row">
+                                <td data-label="ID"><span class="booking-id">#<%# Eval("BookingRef") %></span></td>
+                                <td data-label="Guest"><%# Eval("GuestName") %></td>
+                                <td data-label="Tour"><%# Eval("TourTitle") %></td>
+                                <td data-label="Date"><%# Convert.ToDateTime(Eval("TravelDate")).ToString("yyyy-MM-dd") %></td>
+                                <td data-label="Amount" style="font-weight:700;">₹<%# Convert.ToDecimal(Eval("TotalAmount")).ToString("N0") %></td>
+                                <td data-label="Status">
+                                    <span class='status-badge status-<%# Eval("Status").ToString().ToLower() %>'>
+                                        <%# GetStatusBadgeText(Eval("Status").ToString()) %>
+                                    </span>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </tbody>
             </table>
         </div>

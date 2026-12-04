@@ -86,207 +86,45 @@
                 <!-- ===== TOURS GRID ===== -->
                 <div>
                     <div class="packages-topbar">
-                        <div class="text-sm text-muted">Showing <strong>7</strong> tours</div>
+                        <div class="text-sm text-muted">Showing <strong><asp:Literal ID="litShowingCount" runat="server">0</asp:Literal></strong> tours</div>
                     </div>
 
                     <div class="tours-grid" id="toursContainer">
-
-                        <!-- Card 1: Maldives -->
-                        <div class="tour-card-wrapper" data-price="85000">
-                            <article class="tour-card" data-category="beach" data-price="85000" data-duration="6">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image16.png") %>" alt="Maldives overwater bungalows" loading="lazy" />
-                                    <span class="tour-badge badge-bestseller">⭐ BESTSELLER</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Maldives</div>
-                                    <h2 class="tour-card-title">Maldives Luxury Escape</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 6 D / 5 N</span>
-                                        <span class="tour-meta-item">🏖 Beach</span>
-                                        <span class="tour-meta-item">⭐ 4.9</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹85,000</span>
-                                            <span class="tour-price-discount">✓ 24% off</span>
+                        <asp:Repeater ID="rptTourPackages" runat="server">
+                            <ItemTemplate>
+                                <div class="tour-card-wrapper" data-price='<%# Convert.ToInt32(Eval("BasePrice")) %>'>
+                                    <article class="tour-card" data-category='<%# Eval("CategoryName").ToString().ToLower() %>'
+                                             data-price='<%# Convert.ToInt32(Eval("BasePrice")) %>'
+                                             data-duration='<%# Eval("DurationDays") %>'>
+                                        <div class="tour-card-img">
+                                            <img src='<%# ResolveUrl(Eval("HeroImagePath") != null && !string.IsNullOrEmpty(Eval("HeroImagePath").ToString()) ? Eval("HeroImagePath").ToString() : "~/Assets/Images/image16.png") %>'
+                                                 alt='<%# Eval("Title") %>' loading="lazy" />
+                                            <span class='tour-badge <%# GetCategoryBadgeClass(Eval("CategoryName").ToString(), Eval("BadgeLabel") != null ? Eval("BadgeLabel").ToString() : "") %>'>
+                                                <%# GetBadgeDisplay(Eval("BadgeLabel") != null ? Eval("BadgeLabel").ToString() : "", Eval("CategoryName").ToString()) %>
+                                            </span>
+                                            <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist" onclick='location.href="<%# ResolveUrl("~/Pages/User/SavedTours.aspx?add=" + Eval("PackageId")) %>";'><span class="wish-icon">🤍</span></button>
                                         </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=1") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 2: Paris -->
-                        <div class="tour-card-wrapper" data-price="120000">
-                            <article class="tour-card" data-category="city" data-price="120000" data-duration="8">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image18.png") %>" alt="Paris Eiffel Tower" loading="lazy" />
-                                    <span class="tour-badge badge-top-rated">🏆 TOP RATED</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Paris</div>
-                                    <h2 class="tour-card-title">Paris: Romance &amp; Art</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 8 D / 7 N</span>
-                                        <span class="tour-meta-item">🏙 City</span>
-                                        <span class="tour-meta-item">⭐ 4.8</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹1,20,000</span>
-                                            <span class="tour-price-discount">✓ 24% off</span>
+                                        <div class="tour-card-body">
+                                            <div class="tour-card-dest">📍 <%# Eval("DestinationName") %></div>
+                                            <h2 class="tour-card-title"><%# Eval("Title") %></h2>
+                                            <div class="tour-card-meta">
+                                                <span class="tour-meta-item">⏱ <%# Eval("DurationDays") %> D / <%# Eval("DurationNights") %> N</span>
+                                                <span class="tour-meta-item"><%# Eval("CategoryIcon") %> <%# Eval("CategoryName") %></span>
+                                                <span class="tour-meta-item">⭐ 4.8</span>
+                                            </div>
+                                            <div class="tour-card-footer">
+                                                <div class="tour-price-block">
+                                                    <span class="tour-price-label">per person</span>
+                                                    <span class="tour-price-main">₹<%# Convert.ToDecimal(Eval("BasePrice")).ToString("N0") %></span>
+                                                    <%# Convert.ToDecimal(Eval("DiscountPercent")) > 0 ? "<span class=\"tour-price-discount\">✓ " + Convert.ToDecimal(Eval("DiscountPercent")).ToString("0") + "% off</span>" : "" %>
+                                                </div>
+                                                <a href='<%# ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=" + Eval("PackageId")) %>' class="btn btn-primary btn-sm">View Details</a>
+                                            </div>
                                         </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=2") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
+                                    </article>
                                 </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 3: Bali -->
-                        <div class="tour-card-wrapper" data-price="45000">
-                            <article class="tour-card" data-category="adventure" data-price="45000" data-duration="7">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image19.png") %>" alt="Bali temple" loading="lazy" />
-                                    <span class="tour-badge badge-trending">🔥 TRENDING</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Bali</div>
-                                    <h2 class="tour-card-title">Bali: Spirit &amp; Adventure</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 7 D / 6 N</span>
-                                        <span class="tour-meta-item">🏔 Adventure</span>
-                                        <span class="tour-meta-item">⭐ 4.7</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹45,000</span>
-                                            <span class="tour-price-discount">✓ 27% off</span>
-                                        </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=3") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 4: Santorini -->
-                        <div class="tour-card-wrapper" data-price="140000">
-                            <article class="tour-card" data-category="honeymoon" data-price="140000" data-duration="6">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image21.png") %>" alt="Santorini" loading="lazy" />
-                                    <span class="tour-badge badge-luxury">💎 LUXURY</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Santorini</div>
-                                    <h2 class="tour-card-title">Santorini: Caldera Dreams</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 6 D / 5 N</span>
-                                        <span class="tour-meta-item">💑 Honeymoon</span>
-                                        <span class="tour-meta-item">⭐ 4.9</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹1,40,000</span>
-                                            <span class="tour-price-discount">✓ 21% off</span>
-                                        </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=4") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 5: Tokyo -->
-                        <div class="tour-card-wrapper" data-price="95000">
-                            <article class="tour-card" data-category="culture" data-price="95000" data-duration="9">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image8.png") %>" alt="Tokyo streets" loading="lazy" />
-                                    <span class="tour-badge badge-featured">✨ FEATURED</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Tokyo &amp; Kyoto</div>
-                                    <h2 class="tour-card-title">Japan: Tokyo to Kyoto</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 9 D / 8 N</span>
-                                        <span class="tour-meta-item">🏯 Culture</span>
-                                        <span class="tour-meta-item">⭐ 4.8</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹95,000</span>
-                                            <span class="tour-price-discount">✓ 26% off</span>
-                                        </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=5") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 6: Dubai -->
-                        <div class="tour-card-wrapper" data-price="68000">
-                            <article class="tour-card" data-category="luxury" data-price="68000" data-duration="5">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image24.png") %>" alt="Dubai skyline" loading="lazy" />
-                                    <span class="tour-badge badge-hot">🔥 HOT DEAL</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Dubai</div>
-                                    <h2 class="tour-card-title">Dubai: Gold &amp; Dunes</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 5 D / 4 N</span>
-                                        <span class="tour-meta-item">💎 Luxury</span>
-                                        <span class="tour-meta-item">⭐ 4.7</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹68,000</span>
-                                            <span class="tour-price-discount">✓ 24% off</span>
-                                        </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=6") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Card 7: Switzerland -->
-                        <div class="tour-card-wrapper" data-price="165000">
-                            <article class="tour-card" data-category="adventure" data-price="165000" data-duration="8">
-                                <div class="tour-card-img">
-                                    <img src="<%= ResolveUrl("~/Assets/Images/image30.png") %>" alt="Switzerland Alps" loading="lazy" />
-                                    <span class="tour-badge badge-luxury">💎 LUXURY</span>
-                                    <button class="tour-card-wishlist" type="button" aria-label="Save to wishlist"><span class="wish-icon">🤍</span></button>
-                                </div>
-                                <div class="tour-card-body">
-                                    <div class="tour-card-dest">📍 Switzerland</div>
-                                    <h2 class="tour-card-title">Swiss Alps Grand Tour</h2>
-                                    <div class="tour-card-meta">
-                                        <span class="tour-meta-item">⏱ 8 D / 7 N</span>
-                                        <span class="tour-meta-item">🏔 Adventure</span>
-                                        <span class="tour-meta-item">⭐ 4.9</span>
-                                    </div>
-                                    <div class="tour-card-footer">
-                                        <div class="tour-price-block">
-                                            <span class="tour-price-label">per person</span>
-                                            <span class="tour-price-main">₹1,65,000</span>
-                                            <span class="tour-price-discount">✓ 18% off</span>
-                                        </div>
-                                        <a href="<%= ResolveUrl("~/Pages/Tours/TourDetail.aspx?id=7") %>" class="btn btn-primary btn-sm">View Details</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
+                            </ItemTemplate>
+                        </asp:Repeater>
                     </div><!-- /tours-grid -->
                 </div>
             </div><!-- /packages-layout -->

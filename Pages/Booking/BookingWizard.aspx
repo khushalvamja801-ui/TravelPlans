@@ -254,15 +254,6 @@
                                 <label class="form-label" for="<%= txtCardNumber.ClientID %>">CARD NUMBER (Demo)</label>
                                 <asp:TextBox ID="txtCardNumber" runat="server" CssClass="form-control"
                                     placeholder="#### #### #### ####" MaxLength="19" autocomplete="cc-number" />
-                                <asp:RequiredFieldValidator ID="rfvCardNumber" runat="server"
-                                    ControlToValidate="txtCardNumber" ValidationGroup="Step3"
-                                    CssClass="field-validator" ErrorMessage="Card number is required."
-                                    Text="✕ Card number required." Display="Dynamic" />
-                                <asp:RegularExpressionValidator ID="revCardNumber" runat="server"
-                                    ControlToValidate="txtCardNumber" ValidationGroup="Step3"
-                                    ValidationExpression="[\d\s]{16,19}"
-                                    CssClass="field-validator" ErrorMessage="Enter a valid 16-digit card number."
-                                    Text="✕ Invalid card number." Display="Dynamic" />
                             </div>
 
                             <div class="form-row-2">
@@ -298,18 +289,18 @@
                         </div>
                     </div>
 
-                </div><!-- /steps -->
+                    <!-- GLOBAL WIZARD NAV — single set of buttons controlled by JS -->
+                    <div id="wizardNavGlobal" class="wizard-nav" style="margin-top:1.5rem;">
+                        <button type="button" id="btnPrev" class="btn btn-secondary" style="display:none;">← Back</button>
+                        <button type="button" id="btnNext" class="btn btn-primary">Next: Guest Info →</button>
+                        <asp:Button ID="btnSubmit" runat="server" ClientIDMode="Static" Text="✓ Confirm Booking"
+                            CssClass="btn btn-primary btn-lg"
+                            ValidationGroup="Step3"
+                            OnClick="btnSubmit_Click"
+                            style="display:none;" />
+                    </div>
 
-                <!-- GLOBAL WIZARD NAV — single set of buttons controlled by JS -->
-                <div id="wizardNavGlobal" class="wizard-nav" style="margin-top:1.5rem;">
-                    <button type="button" id="btnPrev" class="btn btn-secondary" style="display:none;">← Back</button>
-                    <button type="button" id="btnNext" class="btn btn-primary">Next: Guest Info →</button>
-                    <asp:Button ID="btnSubmit" runat="server" Text="✓ Confirm Demo Booking"
-                        CssClass="btn btn-primary btn-lg"
-                        ValidationGroup="Step3"
-                        OnClick="btnSubmit_Click"
-                        style="display:none;" />
-                </div>
+                </div><!-- /steps -->
 
                 <!-- ===== ORDER SUMMARY ===== -->
                 <aside>

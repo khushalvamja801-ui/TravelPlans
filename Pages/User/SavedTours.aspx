@@ -20,17 +20,15 @@
                 <aside class="dash-sidebar">
                     <div class="dash-user">
                         <div class="dash-avatar">👤</div>
-                        <div class="dash-username">Khushal Vamja</div>
-                        <div class="dash-email">khushalpatel801@gmail.com</div>
+                        <div class="dash-username"><asp:Literal ID="litSidebarName" runat="server">Khushal Vamja</asp:Literal></div>
+                        <div class="dash-email"><asp:Literal ID="litSidebarEmail" runat="server">vamja801@gmail.com</asp:Literal></div>
                     </div>
                     <nav class="dash-nav">
                         <a href="<%= ResolveUrl("~/Pages/User/Dashboard.aspx") %>" class="dash-nav-item"><span class="icon">📊</span> Dashboard</a>
                         <a href="<%= ResolveUrl("~/Pages/User/MyBookings.aspx") %>" class="dash-nav-item"><span class="icon">📅</span> My Bookings</a>
                         <a href="<%= ResolveUrl("~/Pages/User/SavedTours.aspx") %>" class="dash-nav-item active" aria-current="page"><span class="icon">❤️</span> Saved Tours</a>
                         <hr class="divider" style="margin:0.5rem;" />
-                        <a href="#" class="dash-nav-item"><span class="icon">👤</span> My Profile</a>
-                        <a href="#" class="dash-nav-item"><span class="icon">⚙️</span> Settings</a>
-                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>" class="dash-nav-item"><span class="icon">🚪</span> Sign Out</a>
+                        <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx?logout=1") %>" class="dash-nav-item"><span class="icon">🚪</span> Sign Out</a>
                     </nav>
                 </aside>
 
@@ -38,86 +36,47 @@
                 <div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
                         <h2 style="font-family:var(--font-primary);font-size:1.4rem;font-weight:700;">❤️ Saved Tours</h2>
-                        <span class="text-sm text-muted">3 saved tours</span>
+                        <span class="text-sm text-muted"><asp:Literal ID="litSavedCount" runat="server">0</asp:Literal> saved tours</span>
                     </div>
+
+                    <!-- Feedback message -->
+                    <asp:PlaceHolder ID="phMessage" runat="server" Visible="false">
+                        <div id="pnlAlert" runat="server" class="alert alert-success" style="margin-bottom:1.5rem;">
+                            <asp:Literal ID="litMessage" runat="server" />
+                        </div>
+                    </asp:PlaceHolder>
 
                     <div class="saved-tours-grid">
-
-                        <!-- Saved 1: Maldives -->
-                        <div class="saved-tour-card">
-                            <div class="saved-tour-img">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image16.png") %>" alt="Maldives" loading="lazy" />
-                                <button class="saved-heart active" type="button" aria-label="Remove from wishlist">❤️</button>
-                            </div>
-                            <div class="saved-tour-body">
-                                <div class="tour-card-dest">📍 Maldives, Maldives</div>
-                                <h3 class="tour-card-title">Maldives Luxury Escape</h3>
-                                <div class="tour-card-meta">
-                                    <span class="tour-meta-item">⏱ 6 D / 5 N</span>
-                                    <span class="tour-meta-item">⭐ 4.9</span>
-                                </div>
-                                <div class="tour-card-footer">
-                                    <div class="tour-price-block">
-                                        <span class="tour-price-main">₹85,000</span>
-                                        <span class="tour-price-discount">✓ 24% off</span>
+                        <asp:Repeater ID="rptSavedTours" runat="server" OnItemCommand="rptSavedTours_ItemCommand">
+                            <ItemTemplate>
+                                <div class="saved-tour-card">
+                                    <div class="saved-tour-img">
+                                        <img src='<%# ResolveUrl(Eval("HeroImagePath") != null && !string.IsNullOrEmpty(Eval("HeroImagePath").ToString()) ? Eval("HeroImagePath").ToString() : "~/Assets/Images/image16.png") %>'
+                                             alt='<%# Eval("Title") %>' loading="lazy" />
+                                        <asp:LinkButton ID="btnRemoveSaved" runat="server" CommandName="RemoveSaved" CommandArgument='<%# Eval("SavedId") %>'
+                                            CssClass="saved-heart active" ToolTip="Remove from wishlist"
+                                            OnClientClick="return confirm('Remove this tour from your saved wishlist?');">❤️</asp:LinkButton>
                                     </div>
-                                    <a href="<%= ResolveUrl("~/Pages/Booking/BookingWizard.aspx?id=1") %>" class="btn btn-primary btn-sm">Book</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Saved 2: Bali -->
-                        <div class="saved-tour-card">
-                            <div class="saved-tour-img">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image19.png") %>" alt="Bali" loading="lazy" />
-                                <button class="saved-heart active" type="button" aria-label="Remove from wishlist">❤️</button>
-                            </div>
-                            <div class="saved-tour-body">
-                                <div class="tour-card-dest">📍 Bali, Indonesia</div>
-                                <h3 class="tour-card-title">Bali: Spirit &amp; Adventure</h3>
-                                <div class="tour-card-meta">
-                                    <span class="tour-meta-item">⏱ 7 D / 6 N</span>
-                                    <span class="tour-meta-item">⭐ 4.7</span>
-                                </div>
-                                <div class="tour-card-footer">
-                                    <div class="tour-price-block">
-                                        <span class="tour-price-main">₹45,000</span>
-                                        <span class="tour-price-discount">✓ 27% off</span>
+                                    <div class="saved-tour-body">
+                                        <div class="tour-card-dest">📍 <%# Eval("DestinationName") %>, <%# Eval("Country") %></div>
+                                        <h3 class="tour-card-title"><%# Eval("Title") %></h3>
+                                        <div class="tour-card-meta">
+                                            <span class="tour-meta-item">⏱ <%# Eval("DurationDays") %> D / <%# Eval("DurationNights") %> N</span>
+                                            <span class="tour-meta-item">⭐ 4.8</span>
+                                        </div>
+                                        <div class="tour-card-footer">
+                                            <div class="tour-price-block">
+                                                <span class="tour-price-main">₹<%# Convert.ToDecimal(Eval("BasePrice")).ToString("N0") %></span>
+                                                <%# Convert.ToDecimal(Eval("DiscountPercent")) > 0 ? "<span class=\"tour-price-discount\">✓ " + Convert.ToDecimal(Eval("DiscountPercent")).ToString("0") + "% off</span>" : "" %>
+                                            </div>
+                                            <a href='<%# ResolveUrl("~/Pages/Booking/BookingWizard.aspx?id=" + Eval("PackageId")) %>' class="btn btn-primary btn-sm">Book</a>
+                                        </div>
                                     </div>
-                                    <a href="<%= ResolveUrl("~/Pages/Booking/BookingWizard.aspx?id=3") %>" class="btn btn-primary btn-sm">Book</a>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Saved 3: Thailand -->
-                        <div class="saved-tour-card">
-                            <div class="saved-tour-img">
-                                <img src="<%= ResolveUrl("~/Assets/Images/image40.png") %>" alt="Thailand" loading="lazy" />
-                                <button class="saved-heart active" type="button" aria-label="Remove from wishlist">❤️</button>
-                            </div>
-                            <div class="saved-tour-body">
-                                <div class="tour-card-dest">📍 Phuket &amp; Krabi, Thailand</div>
-                                <h3 class="tour-card-title">Thailand Beach Bliss</h3>
-                                <div class="tour-card-meta">
-                                    <span class="tour-meta-item">⏱ 7 D / 6 N</span>
-                                    <span class="tour-meta-item">⭐ 4.6</span>
-                                </div>
-                                <div class="tour-card-footer">
-                                    <div class="tour-price-block">
-                                        <span class="tour-price-main">₹52,000</span>
-                                        <span class="tour-price-discount">✓ 26% off</span>
-                                    </div>
-                                    <a href="<%= ResolveUrl("~/Pages/Tours/TourPackages.aspx") %>" class="btn btn-primary btn-sm">Book</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div><!-- /saved-tours-grid -->
-
-                    <div class="alert alert-info mt-6">
-                        <span>💡</span>
-                        <span>Click the ❤️ heart icon on any saved tour to remove it from your wishlist (demo interaction only).</span>
+                            </ItemTemplate>
+                        </asp:Repeater>
                     </div>
+
                 </div>
             </div>
         </div>

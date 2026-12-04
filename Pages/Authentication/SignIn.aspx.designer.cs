@@ -5,6 +5,8 @@ namespace TravelPlans.Pages.Authentication
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm signInForm;
         protected global::System.Web.UI.WebControls.HiddenField hdnLoginType;
+        protected global::System.Web.UI.WebControls.PlaceHolder phLoginError;
+        protected global::System.Web.UI.WebControls.Literal litLoginError;
         protected global::System.Web.UI.WebControls.ValidationSummary vsSignIn;
         protected global::System.Web.UI.WebControls.TextBox txtUserEmail;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvUserEmail;

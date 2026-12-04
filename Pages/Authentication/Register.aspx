@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="TravelPlans.Pages.Authentication.Register" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="TravelPlans.Pages.Authentication.Register" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,10 +55,11 @@
                     <a href="<%= ResolveUrl("~/Pages/Authentication/SignIn.aspx") %>">Sign in</a>
                 </p>
 
-                <div class="alert alert-info mb-4">
-                    <span>ℹ</span>
-                    <div><strong>Demo mode:</strong> Registration is for demonstration only. No data is saved.</div>
-                </div>
+                <asp:PlaceHolder ID="phRegMessage" runat="server" Visible="false">
+                    <div class="alert alert-error mb-4" style="background:#fde8e8;border:1px solid #f8b4b4;color:#9b1c1c;padding:0.75rem 1rem;border-radius:var(--radius-lg);margin-bottom:1rem;font-size:0.85rem;">
+                        <asp:Literal ID="litRegMessage" runat="server" />
+                    </div>
+                </asp:PlaceHolder>
 
                 <asp:ValidationSummary ID="vsRegister" runat="server" ValidationGroup="Register"
                     CssClass="validation-summary-errors" HeaderText="Please fix the following:" />
